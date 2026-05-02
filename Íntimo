@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harmonização Peniana em Porto Alegre | HiZi Clinic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aumento peniano não cirúrgico em Porto Alegre, com resultados naturais e imediatos. Agende sua avaliação na HiZi Clinic com a Dra. Bruna Garbin." />
+  <meta name="robots" content="index,follow" />
+
+  <!-- FONTS (exemplo com Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ESTILOS BÁSICOS (pode ser movido para um .css separado) -->
+  <style>
+    :root {
+      --cor-primaria: #0C2233;      /* Azul petróleo profundo */
+      --cor-secundaria: #C9A35B;    /* Dourado suave */
+      --cor-secundaria-hover: #A6823F;
+      --cor-fundo: #F5F5F2;         /* Off-white elegante */
+      --cor-texto: #28323B;         /* Cinza escuro */
+      --cor-texto-suave: #4C4F57;
+      --cor-borda-suave: #E0E0DC;
+      --cor-branco: #FFFFFF;
+      --cor-erro: #C0392B;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background-color: var(--cor-primaria);
+      color: var(--cor-branco);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 14px;
+    }
+
+    .header-contact a {
+      color: var(--cor-branco);
+      font-weight: 500;
+    }
+
+    .header-contact small {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* HERO */
+
+    .hero {
+      background: radial-gradient(circle at top, #1D3D57 0, #070F16 55%, #05060A 95%);
+      color: var(--cor-branco);
+      padding: 60px 0 56px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 20px;
+      max-width: 480px;
+    }
+
+    .hero-benefits {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .hero-benefits li {
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-benefits li::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--cor-secundaria);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cor-secundaria), #E1BE74);
+      color: #151515;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.32);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.36);
+      background: linear-gradient(135deg, var(--cor-secundaria-hover), #D2AA5E);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.45);
+      color: var(--cor-branco);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      opacity: 1;
+      border-color: rgba(255,255,255,0.7);
+      background-color: rgba(255,255,255,0.06);
+    }
+
+    .microcopy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .hero-card {
+      background: rgba(11,17,23,0.9);
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+    }
+
+    .hero-form-group {
+      margin-bottom: 12px;
+    }
+
+    .hero-form-group label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hero-form-group input,
+    .hero-form-group textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 12px;
+      font-size: 13px;
+      background-color: rgba(4,7,10,0.9);
+      color: var(--cor-branco);
+      outline: none;
+    }
+
+    .hero-form-group textarea {
+      border-radius: 10px;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .hero-form-group input::placeholder,
+    .hero-form-group textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .hero-form-group small {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .hero-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-consent input[type="checkbox"] {
+      margin-top: 2px;
+    }
+
+    .hero-consent span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .hero-small-legal {
+      font-size: 10px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 6px;
+    }
+
+    main section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: var(--cor-primaria);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--cor-texto-suave);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .card {
+      background-color: var(--cor-branco);
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      border: 1px solid var(--cor-borda-suave);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-soft {
+      background-color: #FBFBF8;
+      border-radius: 18px;
+      padding: 18px 20px 16px;
+      border: 1px solid #ECEBE6;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: rgba(12,34,51,0.06);
+      color: var(--cor-texto-suave);
+      font-size: 11px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--cor-secundaria);
+    }
+
+    .list-check {
+      list-style: none;
+    }
+
+    .list-check li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--cor-texto-suave);
+    }
+
+    .list-check li::before {
+      content: "✓";
+      color: var(--cor-secundaria);
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .list-dash {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-dash li {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--cor-texto-suave);
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .list-dash li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cor-secundaria);
+    }
+
+    .highlight-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      background-color: #101826;
+      color: var(--cor-branco);
+      font-size: 13px;
+      margin-top: 18px;
+      display: inline-block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      background-color: rgba(12,34,51,0.06);
+      color: var(--cor-texto-suave);
+      margin-bottom: 10px;
+    }
+
+    /* Seção “Para quem é” */
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 32px;
+    }
+
+    .checklist-item {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--cor-texto-suave);
+    }
+
+    .checklist-item::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background-color: var(--cor-secundaria);
+      position: absolute;
+      left: 0;
+      top: 5px;
+    }
+
+    .microcopy-neutral {
+      font-size: 12px;
+      color: var(--cor-texto-suave);
+      margin-top: 12px;
+    }
+
+    .centered {
+      text-align: center;
+    }
+
+    .cta-center {
+      margin-top: 18px;
+    }
+
+    /* Resultados */
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.5fr) minmax(0, 2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .testimonial {
+      border-left: 2px solid var(--cor-secundaria);
+      padding-left: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--cor-texto-suave);
+      font-style: italic;
+    }
+
+    .badge-soft {
+      background-color: rgba(12,34,51,0.04);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-soft::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--cor-secundaria);
+    }
+
+    /* FAQ */
+
+    .faq-item {
+      border-bottom: 1px solid #E2E1DC;
+      padding: 14px 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--cor-primaria);
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      color: var(--cor-texto-suave);
+    }
+
+    /* Contato / localização */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .contact-details p {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--cor-texto-suave);
+    }
+
+    .contact-details strong {
+      color: var(--cor-primaria);
+    }
+
+    .contact-highlight {
+      background-color: #101826;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--cor-branco);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    iframe {
+      border: 0;
+      width: 100%;
+      border-radius: 18px;
+      min-height: 260px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    footer {
+      background-color: #05070A;
+      color: rgba(255,255,255,0.7);
+      padding: 22px 0;
+      font-size: 12px;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 12px;
+    }
+
+    /* CTA fixo mobile */
+
+    .cta-fixed-mobile {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .grid-2,
+      .results-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      header {
+        position: static;
+      }
+
+      .checklist-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      iframe {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-contact {
+        display: none;
+      }
+
+      .hero-card {
+        margin-top: 8px;
+      }
+
+      .cta-fixed-mobile {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(5,7,10,0.96);
+        box-shadow: 0 -8px 20px rgba(0,0,0,0.4);
+        padding: 10px 14px;
+        display: flex;
+        justify-content: center;
+        z-index: 60;
+      }
+
+      .cta-fixed-mobile .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      body {
+        padding-bottom: 70px; /* espaço para o CTA fixo */
+      }
+    }
+  </style>
+
+  <!-- Schema.org LocalBusiness básico (ajustar dados conforme necessário) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "HiZi Clinic - Estética e Saúde Integrativa",
+    "image": "https://hiziclinic.com.br/wp-content/uploads/LOGO-HIZI.png",
+    "url": "https://hiziclinic.com.br/",
+    "telephone": "+55-51-3519-4556",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Marcelo Gama, 1158",
+      "addressLocality": "Porto Alegre",
+      "addressRegion": "RS",
+      "postalCode": "90540-040",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -30.019,
+      "longitude": -51.190
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "20:00"
+    },{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
+
+  <!-- FAQ Schema pode ser adicionado depois, se desejar, baseado nas perguntas abaixo -->
+
+</head>
+<body>
+
+  <!-- CTA FIXO MOBILE (WhatsApp) -->
+  <div class="cta-fixed-mobile">
+    <a href="https://wa.me/5551999999999?text=Gostaria%20de%20agendar%20uma%20avaliação%20sobre%20harmonização%20peniana."
+       class="btn-primary" aria-label="Agendar avaliação discreta via WhatsApp - mobile">
+      Agendar avaliação discreta
+    </a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="brand-logo">
+          <!-- Aqui pode entrar o logo real da clínica -->
+          <div style="width:28px;height:28px;border-radius:999px;border:1px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;">H</div>
+          <div>
+            <span>HiZi Clinic</span>
+            <div class="brand-subtitle">Estética & Saúde Integrativa</div>
+          </div>
+        </div>
+        <div class="header-contact">
+          <a href="tel:+555135194556">(51) 3519-4556</a>
+          <a href="https://wa.me/5551999999999" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+          <small>Atendimento discreto e confidencial</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="topo">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-kicker">Harmonização Peniana · Porto Alegre</div>
+        <h1>Eleve sua autoconfiança com um procedimento íntimo de alta performance</h1>
+        <p class="hero-subtitle">
+          Harmonização peniana não cirúrgica, discreta e com resultados imediatos para homens que buscam mais segurança, prazer e autoestima.
+        </p>
+
+        <ul class="hero-benefits">
+          <li>Aumento de circunferência com resultado natural e harmônico</li>
+          <li>Procedimento não cirúrgico, sem internação</li>
+          <li>Atendimento reservado em clínica premium em Porto Alegre</li>
+        </ul>
+
+        <div class="cta-row">
+          <a href="#contato" class="btn-primary">
+            Agendar avaliação discreta
+          </a>
+          <a href="#como-funciona" class="btn-secondary">
+            Ver como o procedimento funciona
+          </a>
+        </div>
+        <div class="microcopy">
+          Consulta presencial em Porto Alegre. Sua privacidade é prioridade em todas as etapas.
+        </div>
+      </div>
+
+      <!-- CARD FORM HERO -->
+      <aside class="hero-card" aria-label="Formulário rápido para contato">
+        <div class="hero-card-title">Quer saber se esse procedimento é para você?</div>
+        <div class="hero-card-subtitle">
+          Preencha rapidamente e nossa equipe entra em contato com você de forma discreta.
+        </div>
+
+        <form>
+          <div class="hero-form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Como prefere ser chamado?" required />
+          </div>
+          <div class="hero-form-group">
+            <label for="telefone">WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(DDD) 9 9999-9999" required />
+            <small>Usaremos apenas para retorno do contato.</small>
+          </div>
+          <div class="hero-form-group">
+            <label for="mensagem">O que você gostaria de melhorar?</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Ex.: aumentar circunferência, mais segurança, dúvidas sobre o procedimento"></textarea>
+          </div>
+
+          <div class="hero-consent">
+            <input type="checkbox" id="consentimento" name="consentimento" required />
+            <span>
+              Concordo em receber contato da HiZi Clinic sobre informações desta avaliação,
+              de acordo com a Política de Privacidade.
+            </span>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:4px;">
+            Enviar meus dados com segurança
+          </button>
+
+          <p class="hero-small-legal">
+            Seus dados são protegidos e não serão compartilhados com terceiros, em conformidade com a LGPD.
+          </p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- AUTORIDADE: ESPECIALISTA + CLÍNICA -->
+    <section id="especialista">
+      <div class="container grid-2">
+        <div>
+          <div class="badge"><span class="badge-dot"></span> Especialista em harmonização íntima masculina</div>
+          <h2 class="section-title">Uma clínica premium, com foco em autoestima masculina</h2>
+          <p class="section-subtitle">
+            Na HiZi Clinic, cada detalhe do seu atendimento é pensado para ser discreto, técnico e acolhedor.
+            Nosso objetivo é unir segurança, ciência e estética em um único lugar.
+          </p>
+
+          <div class="card-soft">
+            <h3 style="font-size:18px;color:var(--cor-primaria);margin-bottom:8px;">Dra. Bruna Garbin</h3>
+            <p style="font-size:14px;color:var(--cor-texto-suave);margin-bottom:12px;">
+              A Dra. Bruna Garbin é especialista em Harmonização Íntima e Facial, unindo técnica avançada,
+              precisão e foco em resultados naturais. Com formação em Harmonização Orofacial pela Universidade
+              de Barcelona, conduz protocolos modernos e personalizados, sempre priorizando segurança,
+              estética e autoestima masculina.
+            </p>
+            <ul class="list-check">
+              <li>Formação em Harmonização Orofacial – Universidade de Barcelona</li>
+              <li>Atuação focada em harmonização íntima masculina</li>
+              <li>Protocolos exclusivos com abordagem individualizada</li>
+              <li>CRBM-12133</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <p style="font-size:14px;color:var(--cor-texto-suave);margin-bottom:10px;">
+              A HiZi Clinic é um centro de estética e saúde integrativa em Porto Alegre, com ambiente moderno,
+              reservado e projetado para proporcionar conforto e discrição em todos os atendimentos.
+            </p>
+            <ul class="list-check">
+              <li>Ambiente clínico com padrão premium</li>
+              <li>Equipe treinada para assegurar sigilo e acolhimento</li>
+              <li>Protocolo de atendimento discreto do agendamento ao pós-procedimento</li>
+            </ul>
+
+            <a href="#contato" class="btn-secondary" style="margin-top:14px;">
+              Falar com a equipe e tirar dúvidas
+            </a>
+          </div>
+
+          <!-- Espaço reservado para imagem premium da clínica -->
+          <div style="margin-top:18px;">
+            <!-- Substitua o src pela imagem real -->
+            <!-- Exemplo de briefing: [[google images "luxury medical clinic interior dark blue gold"]] -->
+            <div style="border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:#101826;min-height:200px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:13px;padding:18px;text-align:center;">
+              Espaço reservado para foto da clínica com estética premium (tons escuros, iluminação suave, detalhes em dourado).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS EMOCIONAIS + FUNCIONAIS -->
+    <section id="beneficios">
+      <div class="container">
+        <div class="pill">
+          Mais do que números: foco em autoconfiança
+        </div>
+        <h2 class="section-title">Mais do que tamanho: segurança, prazer e autoconfiança em harmonia</h2>
+        <p class="section-subtitle">
+          A harmonização peniana é para o homem que quer ir além da preocupação com medidas.
+          É para quem deseja sentir-se seguro no próprio corpo e mais tranquilo em seus relacionamentos.
+        </p>
+
+        <div class="grid-2">
+          <div class="card-soft">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:8px;color:var(--cor-primaria);">
+              Você sente que…
+            </h3>
+            <ul class="list-dash">
+              <li>A insegurança com o tamanho afeta sua confiança no dia a dia.</li>
+              <li>A ansiedade atrapalha sua vida sexual e seu desempenho.</li>
+              <li>O medo de não satisfazer a parceira interfere até na ereção.</li>
+              <li>Você evita alguns momentos íntimos por receio de julgamento.</li>
+            </ul>
+          </div>
+
+          <div class="card-soft">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:8px;color:var(--cor-primaria);">
+              Com a harmonização peniana, você pode…
+            </h3>
+            <ul class="list-dash">
+              <li>Aumentar a circunferência do pênis de forma harmônica e proporcional ao seu corpo.</li>
+              <li>Sentir-se mais confiante nu e durante a relação.</li>
+              <li>Melhorar a qualidade da sua experiência sexual e da parceira.</li>
+              <li>Viver sua sexualidade com menos ansiedade e mais prazer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="centered cta-center">
+          <a href="#contato" class="btn-primary">
+            Quero avaliar se o procedimento é para mim
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA O PROCEDIMENTO -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="pill">
+          Procedimento passo a passo
+        </div>
+        <h2 class="section-title">Como funciona a harmonização peniana na HiZi Clinic</h2>
+        <p class="section-subtitle">
+          O procedimento é realizado em consultório, com técnica avançada de preenchimento para aumento de circunferência peniana.
+          Não é cirurgia, não exige internação e proporciona resultados imediatos, com tempo de recuperação reduzido.
+        </p>
+
+        <div class="grid-2">
+          <div class="card-soft">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--cor-primaria);">1. Avaliação detalhada</h3>
+            <p style="font-size:14px;color:var(--cor-texto-suave);margin-bottom:12px;">
+              Durante a consulta, você conversa diretamente com a especialista para alinhar expectativas,
+              entender todas as possibilidades e esclarecer dúvidas. É o momento de decidir, com segurança,
+              o que faz sentido para você.
+            </p>
+
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--cor-primaria);">2. Planejamento personalizado</h3>
+            <p style="font-size:14px;color:var(--cor-texto-suave);">
+              Com base nas medidas, anatomia e objetivos, é definido um plano de harmonização,
+              quantidade de produto, pontos de aplicação e cuidados específicos, sempre buscando
+              um resultado natural e proporcional ao seu biotipo.
+            </p>
+          </div>
+
+          <div class="card-soft">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--cor-primaria);">3. Procedimento em ambiente controlado</h3>
+            <p style="font-size:14px;color:var(--cor-texto-suave);margin-bottom:12px;">
+              O procedimento é feito em ambiente seguro, com anestesia local, técnica precisa e materiais
+              de alta qualidade. O foco é maximizar o resultado com o mínimo de desconforto possível.
+            </p>
+
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--cor-primaria);">4. Resultados imediatos + acompanhamento</h3>
+            <p style="font-size:14px;color:var(--cor-texto-suave);">
+              Você já percebe diferença imediatamente após o procedimento. Os cuidados pós são simples
+              e duram cerca de 10 dias, período em que você recebe orientação para garantir uma recuperação
+              tranquila e segura.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Importante:</strong> a expectativa de ganho de circunferência e demais resultados deve ser sempre
+          alinhada diretamente com a especialista, de forma individualizada. Valores como “até 5 cm” dependem
+          de avaliação e são discutidos em consulta.
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section id="para-quem-e">
+      <div class="container">
+        <h2 class="section-title">Para quem a harmonização peniana é indicada</h2>
+        <p class="section-subtitle">
+          O procedimento foi pensado para homens que desejam mais segurança e satisfação em sua vida íntima,
+          sem recorrer a cirurgias invasivas.
+        </p>
+
+        <div class="card-soft">
+          <div class="checklist-grid">
+            <div class="checklist-item">
+              Sentem-se inseguros ou insatisfeitos com o tamanho do pênis, afetando a confiança no dia a dia.
+            </div>
+            <div class="checklist-item">
+              Já tiveram sua vida sexual impactada por ansiedade, medo de julgamento ou baixo desempenho.
+            </div>
+            <div class="checklist-item">
+              Têm dificuldade em aproveitar plenamente a relação por preocupação em não satisfazer a parceira.
+            </div>
+            <div class="checklist-item">
+              Desejam um pênis com maior circunferência, para intensificar o prazer e a sensação durante a penetração.
+            </div>
+          </div>
+          <p class="microcopy-neutral">
+            Se você se identificou com um ou mais desses pontos, a harmonização peniana pode ser uma alternativa
+            segura e moderna para o seu caso. A confirmação é sempre feita em consulta de avaliação.
+          </p>
+        </div>
+
+        <div class="centered cta-center">
+          <a href="#contato" class="btn-primary">
+            Quero avaliar se sou um bom candidato
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS & PROVA SOCIAL -->
+    <section id="resultados">
+      <div class="container">
+        <h2 class="section-title">Resultados naturais, com foco em harmonia e discrição</h2>
+        <p class="section-subtitle">
+          Trabalhamos com expectativas reais, segurança e protocolos que priorizam naturalidade.
+          A prioridade é que você se reconheça no espelho com mais confiança, sem exageros.
+        </p>
+
+        <div class="results-grid">
+          <div class="card-soft">
+            <div class="badge-soft">
+              Depoimentos anônimos de pacientes
+            </div>
+            <div class="testimonial">
+              “Recuperei minha confiança e hoje me sinto muito mais seguro com meu corpo.
+              O atendimento foi discreto do começo ao fim.”
+            </div>
+            <div class="testimonial">
+              “Eu tinha muita vergonha de falar sobre isso, mas a consulta me deixou tranquilo.
+              Foi um divisor de águas na minha vida sexual.”
+            </div>
+            <p style="font-size:12px;color:var(--cor-texto-suave);margin-top:10px;">
+              Depoimentos reais, com anonimato preservado, em respeito à privacidade dos pacientes.
+            </p>
+          </div>
+
+          <div>
+            <!-- Área para ilustração / gráfico / antes&depois abstraído -->
+            <!-- Em vez de mostrar imagens explícitas, usar representação abstrata / infográfico -->
+            <div style="border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:#101826;min-height:200px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);font-size:13px;padding:18px;text-align:center;">
+              Espaço para infográfico discreto sobre evolução de circunferência e autoconfiança (sem exposição explícita).
+            </div>
+
+            <ul class="list-check" style="margin-top:14px;">
+              <li>Procedimento realizado por profissional habilitado e com registro ativo.</li>
+              <li>Materiais aprovados por órgãos regulatórios competentes.</li>
+              <li>Ambiente clínico seguro, com protocolos de biossegurança.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Perguntas frequentes sobre harmonização peniana</h2>
+
+        <div class="card-soft">
+          <div class="faq-item">
+            <div class="faq-question">O procedimento dói?</div>
+            <div class="faq-answer">
+              O procedimento é realizado com anestesia local, o que reduz significativamente o desconforto.
+              A maioria dos pacientes relata apenas uma sensação de pressão ou leve incômodo durante a aplicação.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Quanto tempo duram os resultados?</div>
+            <div class="faq-answer">
+              A duração varia conforme o organismo e a técnica utilizada, mas em geral os resultados são duradouros,
+              com necessidade de manutenção em intervalos definidos pela especialista. Essa estimativa é sempre explicada
+              com clareza durante a consulta.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Em quanto tempo posso voltar à rotina?</div>
+            <div class="faq-answer">
+              Na maior parte dos casos, você retoma atividades leves no mesmo dia. A recomendação é seguir cuidadosamente
+              as orientações, especialmente em relação a atividade sexual e exercícios físicos, durante o período de recuperação
+              (cerca de 10 dias).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">O procedimento afeta a sensibilidade ou ereção?</div>
+            <div class="faq-answer">
+              Quando realizado por profissional qualificado, com técnica correta e materiais adequados,
+              o foco é apenas na circunferência, preservando a função erétil. Todos os benefícios, riscos
+              e possíveis efeitos são discutidos de forma transparente na consulta de avaliação.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Como funciona a forma de pagamento?</div>
+            <div class="faq-answer">
+              As opções de pagamento (cartão, parcelamento, etc.) e valores são informadas pela equipe durante o atendimento,
+              sempre com total transparência e confidencialidade, de acordo com as normas vigentes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta-final">
+      <div class="container centered">
+        <h2 class="section-title">Dê o próximo passo para uma versão mais confiante de você</h2>
+        <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+          A decisão é sua, mas você não precisa tomá-la sozinho. Nossa equipe está pronta para esclarecer dúvidas
+          e orientar o melhor caminho para o seu caso, com total discrição.
+        </p>
+        <a href="#contato" class="btn-primary">
+          Agendar minha avaliação discreta agora
+        </a>
+        <div class="microcopy-neutral" style="margin-top:8px;">
+          Se preferir, você também pode enviar suas dúvidas por e-mail ou falar diretamente pelo WhatsApp.
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO + LOCALIZAÇÃO -->
+    <section id="contato">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <h2 class="section-title">Contato e localização</h2>
+          <p class="section-subtitle">
+            Atendimento em Porto Alegre, em clínica moderna e de fácil acesso. Agendamos sua consulta com total confidencialidade.
+          </p>
+          <p><strong>HiZi Clinic – Estética e Saúde Integrativa</strong></p>
+          <p>Rua Marcelo Gama, 1158 – Porto Alegre, RS</p>
+          <p><strong>Telefone:</strong> <a href="tel:+555135194556">(51) 3519-4556</a></p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/5551999999999" target="_blank" rel="noopener noreferrer">(51) 9 9999-9999</a></p>
+          <p><strong>E-mail:</strong> <a href="mailto:contato@hizi.com.br">contato@hizi.com.br</a></p>
+          <p><strong>Horários:</strong> Seg–Sex: 9h às 20h · Sáb: 9h às 18h</p>
+
+          <div class="contact-highlight">
+            Prefere falar sem se identificar de início? Envie apenas seu primeiro nome
+            ou um apelido – nossa equipe vai acolher sua demanda com respeito e sigilo.
+          </div>
+        </div>
+
+        <div>
+          <!-- MAPA GOOGLE – troque o src pelo embed do endereço exato da clínica -->
+          <iframe
+            title="Mapa da HiZi Clinic - Porto Alegre"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.70292111294!2d-51.190!3d-30.019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAxJzA4LjIiUyA1McKwMTEnMjQuMCJX!5e0!3m2!1spt-BR!2sbr!4v0000000000000">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © <span id="ano-atual"></span> HiZi Clinic – Estética e Saúde Integrativa. Todos os direitos reservados.
+      </div>
+      <div>
+        <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT SIMPLES: ano atual -->
+  <script>
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- INTEGRAÇÕES (Google Tag Manager, Analytics, Meta Pixel etc.) 
+       Inserir aqui os códigos fornecidos pelas plataformas:
+       
+       Exemplo GTM:
+       <script>(function(w,d,s,l,i){...})(window,document,'script','dataLayer','GTM-XXXXX');</script>
+  -->
+
+</body>
+</html>
